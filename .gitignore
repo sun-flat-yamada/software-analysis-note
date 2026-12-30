@@ -1,0 +1,81 @@
+# ------------------------------------------------------------------------------
+# 🔒 CRITICAL: Secrets, Credentials & Privacy Protection (OWASP / Gitleaks / Zero-Leak)
+# ------------------------------------------------------------------------------
+# Environment files & Local Configs (NEVER commit tokens or secrets)
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+
+# Private Keys, Certificates & Cryptographic Credentials
+*.pem
+*.key
+*.priv
+*.pkcs12
+*.p12
+*.pfx
+*.asc
+id_rsa
+id_rsa.pub
+id_ecdsa
+id_ecdsa.pub
+id_ed25519
+id_ed25519.pub
+*.crt
+*.cer
+*.der
+*.keystore
+*.jks
+*.token
+*.secret
+
+# Cloud Provider Credentials & API Secret Dumps
+credentials.json
+client_secret*.json
+service-account*.json
+service_account*.json
+.aws/
+.gcp/
+.azure/
+gcloud/
+*.ovpn
+
+# Developer Package & Registry Tokens
+.npmrc
+.pypirc
+.gem/credentials
+
+# ------------------------------------------------------------------------------
+# OS & editors
+# ------------------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# Python (validation scripts)
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ------------------------------------------------------------------------------
+# AI agents: share project settings, keep personal overrides and sessions local
+# ------------------------------------------------------------------------------
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/skills/
+!.claude/agents/
+!.claude/commands/
+*.transcript.jsonl

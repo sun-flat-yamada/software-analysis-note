@@ -1,0 +1,10 @@
+# Normalize every text file to LF on commit and checkout
+* text=auto eol=lf
+
+*.py text diff=python eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary

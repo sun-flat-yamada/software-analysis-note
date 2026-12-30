@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# .githooks/pre-commit
+# ==============================================================================
+# 1. Rejects staged credential files
+# 2. Rejects secret patterns in the staged diff
+# 3. Runs the file name and front matter validators
+# ==============================================================================
+
+set -e
+
+while IFS= read -r FILE; do
+    case "$(basename "$FILE")" in
+        .env.example) ;;
+        *.pem|*.key|id_rsa*|id_ed25519*|id_ecdsa*|*.pfx|*.p12|*.kdbx|service_account*.json|service-account*.json|*credentials.json|.env|.env.*)
+            echo "[ERROR] Attempting to commit a credential or environment file: $FILE" >&2
+            exit 1
+            ;;
+    esac
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+if git diff --cached | grep -E -q '((AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[0-9a-zA-Z_]{36,}|github_pat_[0-9a-zA-Z_]{22,}|sk-ant-[0-9a-zA-Z_-]{20,}|sk-(proj-|svcacct-)?[0-9a-zA-Z_-]{32,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA |OPENSSH |EC |DSA |PGP )?PRIVATE KEY)'; then
+    echo "[ERROR] Potential API token or private key in the staged diff." >&2
+    echo "Review it with: git diff --cached" >&2
+    exit 1
+fi
+
+PYTHON_BIN=""
+for CANDIDATE in python3 python; do
+    if "$CANDIDATE" -c "import sys" >/dev/null 2>&1; then
+        PYTHON_BIN="$CANDIDATE"
+        break
+    fi
+done
+
+if [ -z "$PYTHON_BIN" ]; then
+    echo "[WARN] Python not found; skipping the validators (CI still runs them)." >&2
+    exit 0
+fi
+
+"$PYTHON_BIN" scripts/validate-filenames.py --staged
+if "$PYTHON_BIN" -c "import yaml" >/dev/null 2>&1; then
+    "$PYTHON_BIN" scripts/validate-frontmatter.py
+else
+    echo "[WARN] PyYAML not found; skipping front matter validation (CI still runs it)." >&2
+fi
