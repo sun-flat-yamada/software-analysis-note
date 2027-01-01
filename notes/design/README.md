@@ -9,4 +9,5 @@ description: "新しいソフトウェアを設計するときの観点、手法
 
 ## ノート一覧
 
-まだありません。
+- [アーキテクチャの憲章を作る](write-architecture-charter.md): 優先順位と方向の決め方、記入例
+- [ソフトウェアを人物像で共有する](describe-software-persona.md): 性格、持病、将来の描き方
