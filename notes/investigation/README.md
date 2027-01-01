@@ -9,4 +9,10 @@ description: "既存のコードベースやドキュメントを調べ、構造
 
 ## ノート一覧
 
-まだありません。
+レガシーな組込みソフトウェアを調べるときは、最初の 1 件から読みます。
+
+- [レガシー組込みソフトウェアの読み解き方](analyze-legacy-embedded.md): 全体の流れ(入口)
+- [実行の構造をつかむ](map-execution-contexts.md): タスクや割込みの一覧、配置の規則と例外
+- [状態とイベントを追う](trace-states-and-events.md): モードの遷移、操作の伝わり方
+- [LSI との約束事を復元する](recover-hardware-contract.md): 仕様書のないハードウェアとの境界
+- [重複した実装と影響範囲を調べる](find-duplicates-and-impact.md): 似た処理の違い、変更の影響
